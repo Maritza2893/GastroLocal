@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:gastrolocal/features/catalogo/providers/catalogo_provider.dart';
 import 'package:gastrolocal/features/platillos/widgets/tarjeta_platillo.dart';
 import 'package:gastrolocal/features/catalogo/widgets/estado_widget.dart';
-
 class ListadoPlatillosScreen extends StatelessWidget {
   final int id;
   const ListadoPlatillosScreen(this.id, {super.key});
