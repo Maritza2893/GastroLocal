@@ -1,31 +1,53 @@
-import 'package:gastrolocal/features/categorias/widgets/tarjeta_categoria.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:gastrolocal/features/catalogo/providers/catalogo_provider.dart';
-import 'package:gastrolocal/features/catalogo/widgets/estado_widget.dart';
+
+import '../../catalogo/providers/catalogo_provider.dart';
+import '../../catalogo/widgets/estado_widget.dart';
+
+import '../widgets/tarjeta_categoria.dart';
+
+import '../../../shared/widgets/mensaje_vacio.dart';
+import '../../../core/theme/app_dimensions.dart';
 
 class ExplorarScreen extends StatelessWidget {
   const ExplorarScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
-    final c = context.watch<CatalogoProvider>();
+    final catalogo = context.watch<CatalogoProvider>();
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Explorar categorías')),
+      appBar: AppBar(
+        title: const Text('Explorar categorías'),
+      ),
       body: EstadoWidget(
-        child: GridView.builder(
-          padding: const EdgeInsets.all(12),
-          itemCount: c.categorias.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisExtent: 160,
-            crossAxisSpacing: 8,
-            mainAxisSpacing: 8,
-          ),
-          itemBuilder: (_, i) {
-            final x = c.categorias[i];
-            return TarjetaCategoria(x);
-          },
-        ),
+        estado: catalogo.estado,
+        error: catalogo.error,
+        reintentar: catalogo.cargar,
+        child: catalogo.categorias.isEmpty
+            ? const MensajeVacio(
+                mensaje: 'No hay categorías disponibles',
+              )
+            : GridView.builder(
+                padding: const EdgeInsets.all(
+                  AppDimensions.screenPadding,
+                ),
+                itemCount: catalogo.categorias.length,
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisExtent: 180,
+                  crossAxisSpacing: AppDimensions.spacingM,
+                  mainAxisSpacing: AppDimensions.spacingM,
+                ),
+                itemBuilder: (context, index) {
+                  final categoria = catalogo.categorias[index];
+
+                  return TarjetaCategoria(
+                    categoria: categoria,
+                  );
+                },
+              ),
       ),
     );
   }
