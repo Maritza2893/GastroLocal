@@ -4,12 +4,12 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
 
-@Entity
-@Table(name = "platillos")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
+@Table(name = "platillos")
 public class Platillo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
