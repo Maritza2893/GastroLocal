@@ -4,4 +4,4 @@ public record CategoriaDTO(
     Long id,
     String nombre,
     String imagen
-) {}
+) {} 
