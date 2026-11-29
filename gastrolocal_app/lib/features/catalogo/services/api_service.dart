@@ -19,6 +19,14 @@ class ApiService {
       ApiConstants.catalogo,
     );
 
-    return Map<String, dynamic>.from(response.data);
+    if (response.data is Map) {
+      return Map<String, dynamic>.from(
+        response.data,
+      );
+    }
+
+    throw const FormatException(
+      'La respuesta del catálogo no tiene un formato válido',
+    );
   }
 }
