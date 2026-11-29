@@ -5,49 +5,32 @@ import '../providers/favoritos_provider.dart';
 import '../../../core/theme/app_colors.dart';
 
 class BotonFavorito extends StatelessWidget {
-  final int platilloId;
-
-  const BotonFavorito({
-    super.key,
-    required this.platilloId,
-  });
-
+  final int id;
+  const BotonFavorito(this.id, {super.key});
   @override
   Widget build(BuildContext context) {
-    final favoritos =
-        context.watch<FavoritosProvider>();
-
-    final seleccionado =
-        favoritos.esFavorito(platilloId);
-
+    final f = context.watch<FavoritosProvider>();
+    final activo = f.ids.contains(id);
     return IconButton(
-      style: IconButton.styleFrom(
-        backgroundColor: Colors.white,
+      tooltip: activo ? 'Quitar de favoritos' : 'Guardar en favoritos',
+      icon: Icon(
+        activo ? Icons.favorite : Icons.favorite_border,
+        color: Theme.of(context).colorScheme.primary,
       ),
-      onPressed: favoritos.listo
-          ? () async {
+      onPressed: (!f.listo)
+          ? null
+          : () async {
               try {
-                await favoritos.alternar(platilloId);
-              } catch (_) {
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(
+                await f.alternar(id);
+              } catch (e) {
+                if (context.mounted)
+                  ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text(
-                        'No se pudo guardar el favorito',
-                      ),
+                      content: Text('No se pudo guardar el cambio.'),
                     ),
                   );
-                }
               }
-            }
-          : null,
-      icon: Icon(
-        seleccionado
-            ? Icons.favorite
-            : Icons.favorite_border,
-        color: AppColors.primary,
-      ),
+            },
     );
   }
 }
