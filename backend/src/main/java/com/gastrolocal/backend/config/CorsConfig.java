@@ -1,21 +1,29 @@
 package com.gastrolocal.backend.config;
 
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.*;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
 
     @Override
-    public void addCorsMappings(
-            CorsRegistry registry) {
+    public void addCorsMappings(CorsRegistry registry) {
 
         registry.addMapping("/api/**")
                 .allowedOriginPatterns(
                     "http://localhost:*",
                     "http://127.0.0.1:*"
                 )
-                .allowedMethods("GET")
+                .allowedMethods("GET", "OPTIONS")
+                .allowedHeaders("*");
+
+        registry.addMapping("/imagenes/**")
+                .allowedOriginPatterns(
+                    "http://localhost:*",
+                    "http://127.0.0.1:*"
+                )
+                .allowedMethods("GET", "OPTIONS")
                 .allowedHeaders("*");
     }
 }
