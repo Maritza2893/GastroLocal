@@ -1,39 +1,31 @@
 import 'package:flutter/material.dart';
 
 class FiltroNegocios extends StatelessWidget {
-  final String seleccionado;
+  final String tipo;
   final ValueChanged<String> onChanged;
-
   const FiltroNegocios({
     super.key,
-    required this.seleccionado,
+    required this.tipo,
     required this.onChanged,
   });
-
-  static const tipos = [
-    'Todos',
-    'Restaurantes',
-    'Cocinas económicas',
-    'Cafeterías',
-    'Emprendimientos',
-  ];
-
   @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: tipos.map((tipo) {
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: ChoiceChip(
-              label: Text(tipo),
-              selected: seleccionado == tipo,
-              onSelected: (_) => onChanged(tipo),
-            ),
-          );
-        }).toList(),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    children:
+        [
+              'Todos',
+              'Restaurantes',
+              'Cocinas económicas',
+              'Cafeterías',
+              'Emprendimientos',
+            ]
+            .map(
+              (t) => ChoiceChip(
+                label: Text(t == 'Cocinas económicas' ? 'Cocinas' : t),
+                selected: tipo == t,
+                onSelected: (_) => onChanged(t),
+              ),
+            )
+            .toList(),
+  );
 }

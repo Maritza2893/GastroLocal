@@ -13,61 +13,34 @@ import '../widgets/boton_favorito.dart';
 
 class FavoritosScreen extends StatelessWidget {
   const FavoritosScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
-    final catalogo = context.watch<CatalogoProvider>();
-
-    final favoritos =
-        context.watch<FavoritosProvider>();
-
-    final platillos = catalogo.platillos
-        .where((p) => favoritos.esFavorito(p.id))
-        .toList();
-
+    final c = context.watch<CatalogoProvider>();
+    final f = context.watch<FavoritosProvider>();
+    final a = c.platillos.where((p) => f.ids.contains(p.id)).toList();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mis favoritos'),
+      appBar: AppBar(title: const Text('Favoritos')),
+      body: EstadoWidget(
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
+        child: !f.listo
+            ? const Center(child: CircularProgressIndicator())
+            : a.isEmpty
+            ? const Center(
+                child: Text('Todavía no tienes platillos favoritos.'),
+              )
+            : ListView(
+                padding: const EdgeInsets.all(12),
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text('Tus platillos guardados'),
+                  ),
+                  ...a.map((p) => TarjetaPlatillo(p)),
+                ],
+              ),
       ),
-      body: !favoritos.listo
-          ? const Center(
-              child: CircularProgressIndicator(),
-            )
-          : EstadoWidget(
-              estado: catalogo.estado,
-              error: catalogo.error,
-              reintentar: catalogo.cargar,
-              child: platillos.isEmpty
-                  ? const MensajeVacio(
-                      mensaje: 'No tienes favoritos',
-                      icono: Icons.favorite_border,
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: platillos.length,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                        mainAxisExtent: 260,
-                      ),
-                      itemBuilder: (context, index) {
-                        final platillo = platillos[index];
-
-                        return TarjetaPlatillo(
-                          platillo: platillo,
-                          establecimiento:
-                              catalogo.nombreEstablecimiento(
-                            platillo.establecimientoId,
-                          ),
-                          botonFavorito: BotonFavorito(
-                            platilloId: platillo.id,
-                          ),
-                        );
-                      },
-                    ),
-            ),
     );
   }
 }
