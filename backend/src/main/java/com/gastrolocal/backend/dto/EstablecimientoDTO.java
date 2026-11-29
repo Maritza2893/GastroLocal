@@ -1,6 +1,6 @@
 package com.gastrolocal.backend.dto;
 
-public record EstablecimientoDto(
+public record EstablecimientoDTO(
     Long id,
     String nombre,
     String tipo,
