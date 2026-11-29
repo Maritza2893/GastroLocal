@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import '../models/platillo.dart';
 import '../../../shared/widgets/foto.dart';
+import 'package:provider/provider.dart';
+import '../../catalogo/providers/catalogo_provider.dart';
+import '../../favoritos/widgets/boton_favorito.dart';
 
 class TarjetaPlatillo extends StatelessWidget {
   final Platillo p;

@@ -11,66 +11,52 @@ import '../../../shared/widgets/mensaje_vacio.dart';
 
 class EstablecimientosScreen extends StatefulWidget {
   const EstablecimientosScreen({super.key});
-
   @override
-  State<EstablecimientosScreen> createState() =>
-      _EstablecimientosScreenState();
+  State<EstablecimientosScreen> createState() => _E();
 }
 
-class _EstablecimientosScreenState
-    extends State<EstablecimientosScreen> {
-
-  String tipoSeleccionado = 'Todos';
-
+class _E extends State<EstablecimientosScreen> {
+  String tipo = 'Todos';
   @override
   Widget build(BuildContext context) {
-    final catalogo = context.watch<CatalogoProvider>();
-
-    final negocios = catalogo.establecimientos
-        .where((negocio) {
-      return tipoSeleccionado == 'Todos' ||
-          negocio.tipo.toLowerCase() ==
-              tipoSeleccionado.toLowerCase();
-    }).toList();
-
+    final c = context.watch<CatalogoProvider>();
+    final a = c.establecimientos
+        .where(
+          (e) =>
+              e.tipo != 'Puestos' &&
+              (tipo == 'Todos' ||
+                  e.tipo == tipo ||
+                  (tipo == 'Cocinas económicas' && e.tipo == 'Cocinas')),
+        )
+        .toList();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Establecimientos'),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+      appBar: AppBar(title: const Text('Establecimientos')),
+      body: EstadoWidget(
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            FiltroNegocios(
-              seleccionado: tipoSeleccionado,
-              onChanged: (tipo) {
-                setState(() {
-                  tipoSeleccionado = tipo;
-                });
-              },
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: EstadoWidget(
-                estado: catalogo.estado,
-                error: catalogo.error,
-                reintentar: catalogo.cargar,
-                child: negocios.isEmpty
-                    ? const MensajeVacio(
-                        mensaje:
-                            'No hay establecimientos',
-                      )
-                    : ListView.builder(
-                        itemCount: negocios.length,
-                        itemBuilder: (context, index) {
-                          return TarjetaEstablecimiento(
-                            establecimiento:
-                                negocios[index],
-                          );
-                        },
-                      ),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: FiltroNegocios(
+                tipo: tipo,
+                onChanged: (t) => setState(() => tipo = t),
               ),
+            ),
+            Expanded(
+              child: a.isEmpty
+                  ? const Center(
+                      child: Text('No hay establecimientos de este tipo.'),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(12),
+                      itemCount: a.length,
+                      itemBuilder: (_, i) {
+                        final e = a[i];
+                        return TarjetaEstablecimiento(e);
+                      },
+                    ),
             ),
           ],
         ),

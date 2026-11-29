@@ -5,39 +5,25 @@ import '../models/categoria.dart';
 import '../../../shared/widgets/foto.dart';
 
 class TarjetaCategoria extends StatelessWidget {
-  final Categoria categoria;
-
-  const TarjetaCategoria({
-    super.key,
-    required this.categoria,
-  });
-
+  final Categoria x;
+  const TarjetaCategoria(this.x, {super.key});
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () {
-          context.push('/categoria/${categoria.id}');
-        },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Foto(url: categoria.imagen),
+  Widget build(BuildContext context) => Card(
+    child: InkWell(
+      onTap: () => context.push('/categoria/${x.id}'),
+      child: Column(
+        children: [
+          Expanded(child: Foto(x.imagen, width: double.infinity)),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              x.nombre,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                categoria.nombre,
-                textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme.titleMedium,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/api_constants.dart';
+import '../../core/theme/app_dimensions.dart';
 
 class Foto extends StatelessWidget {
   final String ruta;

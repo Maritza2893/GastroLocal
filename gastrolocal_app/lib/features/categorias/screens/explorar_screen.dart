@@ -6,48 +6,31 @@ import '../../catalogo/widgets/estado_widget.dart';
 
 import '../widgets/tarjeta_categoria.dart';
 
-import '../../../shared/widgets/mensaje_vacio.dart';
-import '../../../core/theme/app_dimensions.dart';
-
 class ExplorarScreen extends StatelessWidget {
   const ExplorarScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
-    final catalogo = context.watch<CatalogoProvider>();
-
+    final c = context.watch<CatalogoProvider>();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Explorar categorías'),
-      ),
+      appBar: AppBar(title: const Text('Explorar categorías')),
       body: EstadoWidget(
-        estado: catalogo.estado,
-        error: catalogo.error,
-        reintentar: catalogo.cargar,
-        child: catalogo.categorias.isEmpty
-            ? const MensajeVacio(
-                mensaje: 'No hay categorías disponibles',
-              )
-            : GridView.builder(
-                padding: const EdgeInsets.all(
-                  AppDimensions.screenPadding,
-                ),
-                itemCount: catalogo.categorias.length,
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisExtent: 180,
-                  crossAxisSpacing: AppDimensions.spacingM,
-                  mainAxisSpacing: AppDimensions.spacingM,
-                ),
-                itemBuilder: (context, index) {
-                  final categoria = catalogo.categorias[index];
-
-                  return TarjetaCategoria(
-                    categoria: categoria,
-                  );
-                },
-              ),
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
+        child: GridView.builder(
+          padding: const EdgeInsets.all(12),
+          itemCount: c.categorias.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisExtent: 160,
+            crossAxisSpacing: 8,
+            mainAxisSpacing: 8,
+          ),
+          itemBuilder: (_, i) {
+            final x = c.categorias[i];
+            return TarjetaCategoria(x);
+          },
+        ),
       ),
     );
   }
