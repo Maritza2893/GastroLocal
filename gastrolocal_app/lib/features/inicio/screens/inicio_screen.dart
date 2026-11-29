@@ -12,90 +12,53 @@ import '../../../core/theme/app_dimensions.dart';
 
 class InicioScreen extends StatelessWidget {
   const InicioScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
-    final catalogo = context.watch<CatalogoProvider>();
-
+    final c = context.watch<CatalogoProvider>();
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('GastroLocal'),
-      ),
+      appBar: AppBar(title: const Text('GastroLocal')),
       body: EstadoWidget(
-        estado: catalogo.estado,
-        error: catalogo.error,
-        reintentar: catalogo.cargar,
-        child: catalogo.platillos.isEmpty
-            ? const MensajeVacio(
-                mensaje: 'No hay platillos registrados',
-                icono: Icons.restaurant_menu,
-              )
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
+        child: c.platillos.isEmpty
+            ? const Center(child: Text('No hay platillos registrados.'))
             : CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.all(
-                        AppDimensions.screenPadding,
-                      ),
+                      padding: EdgeInsets.all(16),
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             '¡Hola!',
-                            style: Theme.of(context)
-                                .textTheme.headlineMedium,
+                            style: Theme.of(context).textTheme.headlineMedium,
                           ),
-                          const SizedBox(
-                            height: AppDimensions.spacingS,
-                          ),
-                          Text(
-                            'Descubre los platillos de la región',
-                            style: Theme.of(context)
-                                .textTheme.bodyLarge,
-                          ),
-                          const SizedBox(
-                            height: AppDimensions.spacingL,
-                          ),
+                          Text('Descubre los platillos de la región'),
+                          SizedBox(height: 18),
                           Text(
                             'Platillos',
-                            style: Theme.of(context)
-                                .textTheme.titleLarge,
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ],
                       ),
                     ),
                   ),
                   SliverPadding(
-                    padding: const EdgeInsets.all(
-                      AppDimensions.screenPadding,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     sliver: SliverGrid(
                       delegate: SliverChildBuilderDelegate(
-                        (context, index) {
-                          final platillo =
-                              catalogo.platillos[index];
-
-                          return TarjetaPlatillo(
-                            platillo: platillo,
-                            establecimiento:
-                                catalogo.nombreEstablecimiento(
-                              platillo.establecimientoId,
-                            ),
-                            botonFavorito: BotonFavorito(
-                              platilloId: platillo.id,
-                            ),
-                          );
-                        },
-                        childCount: catalogo.platillos.length,
+                        (_, i) => TarjetaPlatillo(c.platillos[i], grid: true),
+                        childCount: c.platillos.length,
                       ),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        mainAxisExtent: 260,
-                        crossAxisSpacing: AppDimensions.spacingM,
-                        mainAxisSpacing: AppDimensions.spacingM,
-                      ),
+                            crossAxisCount: 2,
+                            mainAxisExtent: 220,
+                            crossAxisSpacing: 6,
+                            mainAxisSpacing: 6,
+                          ),
                     ),
                   ),
                 ],

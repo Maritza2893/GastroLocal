@@ -5,61 +5,42 @@ import '../../../core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
-
   @override
-  State<SplashScreen> createState() =>
-      _SplashScreenState();
+  State<SplashScreen> createState() => _SplashState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-
-    Future.delayed(
-      const Duration(seconds: 2),
-      () {
-        if (mounted) {
-          context.go('/inicio');
-        }
-      },
-    );
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) context.go('/inicio');
+    });
   }
 
   @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: AppColors.primary,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.restaurant,
+  Widget build(BuildContext context) => const Scaffold(
+    backgroundColor: AppColors.primary,
+    body: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.restaurant_menu, color: Colors.white, size: 92),
+          SizedBox(height: 20),
+          Text(
+            'GastroLocal',
+            style: TextStyle(
               color: Colors.white,
-              size: 80,
+              fontSize: 38,
+              fontWeight: FontWeight.bold,
             ),
-            SizedBox(height: 24),
-            Text(
-              'GastroLocal',
-              style: TextStyle(
-                fontSize: 32,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Descubre el sabor local',
-              style: TextStyle(color: Colors.white),
-            ),
-            SizedBox(height: 32),
-            CircularProgressIndicator(
-              color: Colors.white,
-            ),
-          ],
-        ),
+          ),
+          Text(
+            'Descubre el sabor local',
+            style: TextStyle(color: Colors.white, fontSize: 18),
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

@@ -14,143 +14,46 @@ import '../../../core/theme/app_dimensions.dart';
 
 class DetallePlatilloScreen extends StatelessWidget {
   final int id;
-
-  const DetallePlatilloScreen({
-    super.key,
-    required this.id,
-  });
-
+  const DetallePlatilloScreen({super.key, required this.id});
   @override
   Widget build(BuildContext context) {
-    final catalogo = context.watch<CatalogoProvider>();
-
-    final platillo = catalogo.buscarPlatillo(id);
-
-    final negocio = platillo == null
-        ? null
-        : catalogo.buscarEstablecimiento(
-            platillo.establecimientoId,
-          );
-
+    final c = context.watch<CatalogoProvider>();
+    final p = c.buscarPlatillo(id);
+    final n = p == null ? null : c.buscarEstablecimiento(p.establecimientoId);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Detalle del platillo'),
-        actions: [
-          if (platillo != null)
-            BotonFavorito(
-              platilloId: platillo.id,
-            ),
-        ],
-      ),
+      appBar: AppBar(actions: [if (p != null) BotonFavorito(id)]),
       body: EstadoWidget(
-        estado: catalogo.estado,
-        error: catalogo.error,
-        reintentar: catalogo.cargar,
-        child: platillo == null
-            ? const MensajeVacio(
-                mensaje: 'Platillo no encontrado',
-                icono: Icons.restaurant_menu,
-              )
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
+        child: p == null
+            ? const Center(child: Text('Platillo no encontrado'))
             : ListView(
-                padding: const EdgeInsets.all(
-                  AppDimensions.screenPadding,
-                ),
+                padding: const EdgeInsets.all(16),
                 children: [
-                  Foto(
-                    url: platillo.imagen,
-                    height: AppDimensions.imageHeight,
-                  ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingM,
-                  ),
-
+                  Foto(p.imagen, height: 240, width: double.infinity),
+                  const SizedBox(height: 16),
                   Text(
-                    platillo.nombre,
-                    style: Theme.of(context)
-                        .textTheme.headlineMedium,
+                    p.nombre,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingS,
-                  ),
-
                   Text(
-                    '\$${platillo.precio.toStringAsFixed(2)}',
+                    '\$${p.precio.toStringAsFixed(2)}',
                     style: TextStyle(
                       fontSize: 25,
                       fontWeight: FontWeight.bold,
-                      color: Theme.of(context)
-                          .colorScheme.primary,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingL,
-                  ),
-
-                  Text(
-                    'Descripción',
-                    style: Theme.of(context)
-                        .textTheme.titleLarge,
-                  ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingS,
-                  ),
-
-                  Text(
-                    platillo.descripcion.isEmpty
-                        ? 'Descripción no disponible'
-                        : platillo.descripcion,
-                  ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingL,
-                  ),
-
-                  const Divider(),
-
-                  Text(
-                    'Establecimiento',
-                    style: Theme.of(context)
-                        .textTheme.titleLarge,
-                  ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingS,
-                  ),
-
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(
-                      Icons.store_outlined,
-                    ),
-                    title: Text(
-                      negocio?.nombre ??
-                          'Establecimiento no disponible',
-                    ),
-                    subtitle: Text(
-                      negocio?.direccion ?? '',
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: AppDimensions.spacingM,
-                  ),
-
-                  FilledButton.icon(
-                    onPressed: negocio == null
+                  const SizedBox(height: 12),
+                  Text(p.descripcion),
+                  const SizedBox(height: 24),
+                  Text(n?.nombre ?? 'Establecimiento'),
+                  FilledButton(
+                    onPressed: n == null
                         ? null
-                        : () {
-                            context.push(
-                              '/negocio/${negocio.id}',
-                            );
-                          },
-                    icon: const Icon(Icons.store),
-                    label: const Text(
-                      'Ver establecimiento',
-                    ),
+                        : () => context.push('/negocio/${n.id}'),
+                    child: const Text('Ver establecimiento'),
                   ),
                 ],
               ),
