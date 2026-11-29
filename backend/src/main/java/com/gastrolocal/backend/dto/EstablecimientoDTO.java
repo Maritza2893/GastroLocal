@@ -1,4 +1,12 @@
 package com.gastrolocal.backend.dto;
 
-public record EstablecimientoDTO(Integer id, String nombre, String tipo, String descripcion, String direccion, String horario, String telefono, String imagen) {}
-
+public record EstablecimientoDto(
+    Long id,
+    String nombre,
+    String tipo,
+    String descripcion,
+    String direccion,
+    String horario,
+    String whatsapp,
+    String imagen
+) {}
