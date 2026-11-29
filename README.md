@@ -1,4 +1,3 @@
-
 # GastroLocal 🍽️
 
 ### Descubre el sabor local
@@ -211,8 +210,8 @@ flowchart TD
     A[Usuario] --> B[Pantallas Flutter]
     B --> C[Provider]
     C --> D[CatalogoRepository]
-    D --> E[ApiService - Dio]
-    E --> F[API REST Spring Boot]
+    D --> E["ApiService (Dio)"]
+    E --> F["API REST (Spring Boot)"]
     F --> G[Controller]
     G --> H[Service]
     H --> I[Repository JPA]
@@ -266,8 +265,8 @@ La base de datos utilizada se denomina `gastrolocal` y está conformada por tres
 
 ```mermaid
 erDiagram
-    CATEGORIAS ||--o{ PLATILLOS : clasifica
-    ESTABLECIMIENTOS ||--o{ PLATILLOS : ofrece
+    CATEGORIAS ||--o{ PLATILLOS : "clasifica"
+    ESTABLECIMIENTOS ||--o{ PLATILLOS : "ofrece"
 
     CATEGORIAS {
         bigint id_categoria PK
@@ -388,7 +387,7 @@ Para mantener una identidad visual consistente, centralizamos los colores, tipog
 ### Paso 1. Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/Maritza2893/GastroLocal.git
 cd GastroLocal
 ```
 
@@ -584,7 +583,7 @@ flowchart TD
     C --> D[Commits]
     D --> E[Push a GitHub]
     E --> F[Pull Request]
-    F --> G[Revision del colaborador]
+    F --> G["Revisión del colaborador"]
     G --> H[Merge a develop]
     H --> I[Pull Request final]
     I --> J[main]
