@@ -13,63 +13,29 @@ import '../../../core/theme/app_dimensions.dart';
 
 class ListadoPlatillosScreen extends StatelessWidget {
   final int id;
-
-  const ListadoPlatillosScreen({
-    super.key,
-    required this.id,
-  });
-
+  const ListadoPlatillosScreen({super.key, required this.id});
   @override
   Widget build(BuildContext context) {
-    final catalogo = context.watch<CatalogoProvider>();
-
-    final platillos = catalogo.platillosPorCategoria(id);
-
-    final nombre = catalogo.categorias
-            .where((categoria) => categoria.id == id)
-            .map((categoria) => categoria.nombre)
+    final c = context.watch<CatalogoProvider>();
+    final a = c.platillos.where((p) => p.categoriaId == id).toList();
+    final nombre =
+        c.categorias
+            .where((x) => x.id == id)
+            .map((x) => x.nombre)
             .firstOrNull ??
         'Platillos';
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(nombre),
-      ),
+      appBar: AppBar(title: Text(nombre)),
       body: EstadoWidget(
-        estado: catalogo.estado,
-        error: catalogo.error,
-        reintentar: catalogo.cargar,
-        child: platillos.isEmpty
-            ? const MensajeVacio(
-                mensaje: 'No hay platillos en esta categoría',
-                icono: Icons.restaurant_menu,
-              )
-            : GridView.builder(
-                padding: const EdgeInsets.all(
-                  AppDimensions.screenPadding,
-                ),
-                itemCount: platillos.length,
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisExtent: 260,
-                  crossAxisSpacing: AppDimensions.spacingM,
-                  mainAxisSpacing: AppDimensions.spacingM,
-                ),
-                itemBuilder: (context, index) {
-                  final platillo = platillos[index];
-
-                  return TarjetaPlatillo(
-                    platillo: platillo,
-                    establecimiento:
-                        catalogo.nombreEstablecimiento(
-                      platillo.establecimientoId,
-                    ),
-                    botonFavorito: BotonFavorito(
-                      platilloId: platillo.id,
-                    ),
-                  );
-                },
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
+        child: a.isEmpty
+            ? const MensajeVacio(mensaje: 'No hay platillos.')
+            : ListView.builder(
+                padding: const EdgeInsets.all(12),
+                itemCount: a.length,
+                itemBuilder: (_, i) => TarjetaPlatillo(a[i]),
               ),
       ),
     );

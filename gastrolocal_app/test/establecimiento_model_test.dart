@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:gastrolocal_app/lib/features/establecimiento/models/establecimiento.dart;
+import 'package:gastrolocal_app/features/establecimientos/models/establecimiento.dart';
 
 void main() {
   test('Convierte JSON en Establecimiento', () {
