@@ -1,0 +1,6 @@
+abstract final class ApiConstants {
+  static const baseUrl =
+      'http://10.0.2.2:8080/api/';
+
+  static const catalogo = 'catalogo';
+}

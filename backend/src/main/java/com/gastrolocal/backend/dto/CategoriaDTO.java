@@ -1,5 +1,6 @@
 package com.gastrolocal.backend.dto;
-
-public class CategoriaDTO {
-    
-}
+public record CategoriaDTO(
+    Long id,
+    String nombre,
+    String imagen
+) {} 
