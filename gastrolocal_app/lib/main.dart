@@ -8,6 +8,9 @@ import 'features/catalogo/providers/catalogo_provider.dart';
 import 'features/catalogo/repositories/catalogo_repository.dart';
 import 'features/catalogo/services/api_service.dart';
 
+import 'features/favoritos/providers/favoritos_provider.dart';
+import 'features/favoritos/services/favoritos_service.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -19,6 +22,12 @@ void main() {
             CatalogoRepository(
               ApiService(),
             ),
+          )..cargar(),
+        ),
+
+        ChangeNotifierProvider(
+          create: (_) => FavoritosProvider(
+            FavoritosService(),
           )..cargar(),
         ),
       ],
