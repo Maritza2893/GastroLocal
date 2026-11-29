@@ -1,35 +1,30 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/api_constants.dart';
+import '../../core/theme/app_dimensions.dart';
+
 class Foto extends StatelessWidget {
-  final String url;
-  final double height;
-
-  const Foto({
-    super.key,
-    required this.url,
-    this.height = 160,
-  });
-
+  final String ruta;
+  final double? height, width;
+  const Foto(this.ruta, {super.key, this.height, this.width});
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
+    Widget fallback() => SizedBox(
       height: height,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Image.network(
-          url,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return const ColoredBox(
-              color: Color(0xFFE8E0D7),
-              child: Center(
-                child: Icon(Icons.image_not_supported),
-              ),
-            );
-          },
-        ),
-      ),
+      width: width,
+      child: const Center(child: Icon(Icons.restaurant, size: 36)),
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppDimensions.radiusMedium),
+      child: ruta.isEmpty
+          ? fallback()
+          : Image.network(
+              ApiConstants.imagenUrl(ruta),
+              height: height,
+              width: width,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => fallback(),
+            ),
     );
   }
 }

@@ -1,22 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+// Diseño global
+import 'core/theme/app_theme.dart';
+
+// Navegación
+import 'core/routers/app_routers.dart';
+
+// Catálogo
+import 'features/catalogo/providers/catalogo_provider.dart';
+import 'features/catalogo/repositories/catalogo_repository.dart';
+import 'features/catalogo/services/api_service.dart';
+
+// Favoritos
+import 'features/favoritos/providers/favoritos_provider.dart';
+import 'features/favoritos/services/favoritos_service.dart';
 
 void main() {
-  runApp(const GastroLocalApp());
-}
+  WidgetsFlutterBinding.ensureInitialized();
 
-class GastroLocalApp extends StatelessWidget {
-  const GastroLocalApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'GastroLocal',
-      debugShowCheckedModeBanner: false,
-      home: const Scaffold(
-        body: Center(
-          child: Text('Bienvenido a GastroLocal'),
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => CatalogoProvider(
+            CatalogoRepository(
+              ApiService(),
+            ),
+          )..cargar(),
         ),
+
+        ChangeNotifierProvider(
+          create: (_) => FavoritosProvider(
+            FavoritosService(),
+          )..cargar(),
+        ),
+      ],
+
+      child: MaterialApp.router(
+        title: 'GastroLocal',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        routerConfig: router,
       ),
-    );
-  }
+    ),
+  );
 }
