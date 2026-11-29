@@ -1,8 +1,10 @@
-import 'package:gastrolocal/features/categorias/widgets/tarjeta_categoria.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:gastrolocal/features/catalogo/providers/catalogo_provider.dart';
-import 'package:gastrolocal/features/catalogo/widgets/estado_widget.dart';
+
+import '../../catalogo/providers/catalogo_provider.dart';
+import '../../catalogo/widgets/estado_widget.dart';
+
+import '../widgets/tarjeta_categoria.dart';
 
 class ExplorarScreen extends StatelessWidget {
   const ExplorarScreen({super.key});
@@ -12,6 +14,9 @@ class ExplorarScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Explorar categorías')),
       body: EstadoWidget(
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
         child: GridView.builder(
           padding: const EdgeInsets.all(12),
           itemCount: c.categorias.length,
@@ -30,3 +35,4 @@ class ExplorarScreen extends StatelessWidget {
     );
   }
 }
+

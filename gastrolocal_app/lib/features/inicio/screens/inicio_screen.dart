@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:gastrolocal/features/catalogo/providers/catalogo_provider.dart';
-import 'package:gastrolocal/features/platillos/widgets/tarjeta_platillo.dart';
-import 'package:gastrolocal/features/catalogo/widgets/estado_widget.dart';
+
+import '../../catalogo/providers/catalogo_provider.dart';
+import '../../catalogo/widgets/estado_widget.dart';
+
+import '../../platillos/widgets/tarjeta_platillo.dart';
+import '../../favoritos/widgets/boton_favorito.dart';
+
+import '../../../shared/widgets/mensaje_vacio.dart';
+import '../../../core/theme/app_dimensions.dart';
 
 class InicioScreen extends StatelessWidget {
   const InicioScreen({super.key});
@@ -12,6 +18,9 @@ class InicioScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('GastroLocal')),
       body: EstadoWidget(
+        estado: c.estado,
+        error: c.error,
+        reintentar: c.cargar,
         child: c.platillos.isEmpty
             ? const Center(child: Text('No hay platillos registrados.'))
             : CustomScrollView(
