@@ -684,8 +684,8 @@ Los registros gastronómicos son demostrativos y deberán sustituirse por inform
 
 | Integrante | Carrera |
 |---|---|
-| Nombre del integrante 1 | Ingeniería en Sistemas Computacionales |
-| Nombre del integrante 2 | Ingeniería en Sistemas Computacionales |
+|     Maritza Garcia Sanchez | Ingeniería en Sistemas Computacionales |
+| Daisy Ortiz López  | Ingeniería en Sistemas Computacionales |
 
 ## 24. Conclusión
 
